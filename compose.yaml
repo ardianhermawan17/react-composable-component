@@ -1,0 +1,36 @@
+name: "react-composable-component"
+services:
+  react-prod:
+    container_name: "react-production"
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8300:8080"
+
+  react-dev:
+    container_name: "react-development"
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    ports:
+      - "5173:5173"
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+
+  storybook:
+    container_name: "react-storybook"
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.storybook
+    command: ["npm", "run", "storybook"]
+    ports:
+      - "6006:6006"
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /.storybook
